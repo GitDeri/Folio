@@ -613,7 +613,12 @@ const show=()=>{
   const name=views.some(v=>v.dataset.view===h)?h:'mendez-dance-company';
   views.forEach(v=>v.classList.toggle('on',v.dataset.view===name));
   cards.forEach(c=>c.getAttribute('href')==='#'+name?c.setAttribute('aria-current','page'):c.removeAttribute('aria-current'));
-  scrollTo(0,0);syncVideos();
+  /* phones: after picking a project, start at its hero (below the pinned project bar), not at the profile */
+  const v=views.find(x=>x.dataset.view===name),bar=document.querySelector('.pbar');
+  const top=v?v.getBoundingClientRect().top+scrollY:0;
+  if(show.ran&&top>200&&bar&&getComputedStyle(bar).display!=='none')scrollTo(0,Math.max(0,top-bar.offsetHeight-8));
+  else scrollTo(0,0);
+  show.ran=true;syncVideos();
 };
 
 /* VIDEO SLOTS: <figure class="vslot" data-video="videos/NAME.mp4"> plays that file once it exists */
@@ -763,7 +768,9 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
   document.body.append(bar);
   const links=[...bar.querySelectorAll('a.card')];
   const sync=()=>{const h=location.hash||'#mendez-dance-company';links.forEach(l=>{const on=l.getAttribute('href')===h;on?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');if(on)bar.scrollTo({left:l.offsetLeft-8})})};
-  new IntersectionObserver(es=>bar.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)).observe(src);
+  /* slides in once the real cards are hidden behind where the bar sits */
+  const pin=()=>bar.classList.toggle('on',src.getBoundingClientRect().bottom<bar.offsetHeight+8);
+  addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin();
   addEventListener('hashchange',()=>setTimeout(sync));sync();
 })();
 addEventListener('hashchange',show);
