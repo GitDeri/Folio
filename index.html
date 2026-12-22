@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deri Agluba portfolio</title>
+<meta name="claude:search" content="A web designer's portfolio site with a sticky left sidebar of project cards and a wide content column of case study media. Visitors open the Mendez Dance Company and District Gym case studies, watch scroll-through videos, view screenshots of the live site in a fullscreen gallery, and send a project inquiry. Clean white layout with soft grey cards, also called a personal website or case study site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<style>
+/* ===== Design tokens (measured from Figma frame case-study-mdc-hifi-1440) ===== */
+:root{
+  color-scheme:light dark;
+  /* color */
+  --bg:light-dark(#fff,#0e0e0f);
+  --surface:light-dark(rgba(0,0,0,.04),rgba(255,255,255,.06));   /* cards, #f5f5f5 on white */
+  --surface-2:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.11)); /* hover, toggle, play */
+  --ink:light-dark(#000,#f2f2f2);
+  --ink-2:light-dark(rgba(0,0,0,.6),rgba(255,255,255,.55));       /* labels, secondary */
+  --border:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.14));
+  --pill:light-dark(#000,#fff);--pill-ink:light-dark(#fff,#000);
+  --field:light-dark(#fff,#18181a);
+  /* MDC palette (shown in the case study) */
+  --stage-black:#16171A;--stage-card:#202125;--volt:#EBF212;--paper:#EDEDED;--smoke:#9E9E9E;
+  /* type */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;
+  --fs-body:14px;--lh-body:17.5px;
+  --fs-lg:23px;--lh-lg:27px;--ls-lg:.25px;
+  --fs-stat:44px;--lh-stat:1.05;
+  --fs-credit:14px;--lh-credit:19.6px;
+  /* layout */
+  --nav-w:395px;--col-w:1029px;--gap:8px;--pad:8px;
+  --r-card:8px;--r-nav:10px;--r-field:6px;
+  --card-pad:16px;--text-pad:24px;
+  --h-top:40px;--t:.5s;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh-body) var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0}
+
+/* ===== Shell ===== */
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,var(--col-w));gap:var(--gap);padding:var(--pad);max-width:calc(var(--nav-w) + var(--col-w) + var(--gap) + var(--pad)*2);margin:0 auto}
+
+/* ===== Left nav ===== */
+.nav{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none;margin-top:calc(var(--pad)*-1);padding:var(--pad) 0;display:flex;flex-direction:column}
+.top{display:flex;gap:6px;align-items:center;min-height:var(--h-top)}
+.pill{display:inline-flex;align-items:center;height:var(--h-top);padding:0 16px;border-radius:99px;background:var(--surface);text-decoration:none;font-size:14px;border:0;cursor:pointer;white-space:nowrap;transition:background var(--t)}
+.pill:hover{background:var(--surface-2)}
+.pill.dark{background:var(--pill);color:var(--pill-ink)}
+.pill.sm{height:34px;padding:0 14px;font-size:13px}
+.toggle{margin-left:auto;flex:none;width:62px;height:38px;border-radius:99px;border:0;background:var(--surface-2);position:relative;cursor:pointer}
+.toggle::after{content:"";position:absolute;top:3px;left:27px;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:left .3s,background-color .3s;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E") center/16px no-repeat}
+:root[data-theme=dark] .toggle::after{left:3px;background:#3a3a3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2f2f2'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center/15px no-repeat}
+body,.t,.card,.nav{transition:background-color .3s,color .3s}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;display:grid;place-items:center}
+.play svg{width:12px;height:12px}
+.head{height:210px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding-bottom:20px}
+.avatar{width:72px;height:72px;border-radius:50%;overflow:hidden;margin-bottom:14px}
+.head h2{font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:400;margin:0;letter-spacing:var(--ls-lg)}
+.head p{color:var(--ink-2)}
+.cards{display:flex;flex-direction:column;gap:var(--gap)}
+.card{display:flex;gap:12px;align-items:flex-start;min-height:98px;padding:var(--card-pad);border-radius:var(--r-nav);background:var(--surface);text-decoration:none;transition:background var(--t)}
+.card:hover,.card[aria-current=page]{background:var(--surface-2)}
+.card .th{flex:none;width:65px;height:65px;border-radius:var(--r-nav);overflow:hidden;background:var(--surface)}
+.card .th.mdc{background:#000;display:grid;place-items:center}.card .th.mdc img{width:62%;height:auto}
+.card .th.dg{background:#fff}
+.card b{display:block;font-weight:400}
+.card p{color:var(--ink-2)}
+.card.soon{display:none}
+[hidden]{display:none!important}
+
+/* ===== Content column ===== */
+main{display:flex;flex-direction:column;gap:var(--gap)}
+.view{display:none;flex-direction:column;gap:var(--gap)}
+.view.on{display:flex}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.stack{display:flex;flex-direction:column;gap:var(--gap)}
+
+/* media sizes from the frame: landscape 1029x686, short 1029x579, portrait 510.5x681, small 510.5x336 */
+.m{position:relative;margin:0;border-radius:var(--r-card);overflow:hidden;background:var(--surface);aspect-ratio:1029/686}
+.m.short{aspect-ratio:1029/579}
+.m.portrait{aspect-ratio:510.5/681}
+.m.small{aspect-ratio:510.5/336}
+.m.zoom{cursor:zoom-in}
+.m.fit img{object-fit:contain}
+.m.top img{object-position:top}
+.m.black{background:var(--stage-black)}
+.m.volt{background:var(--volt)}
+.m.logo{background:#000}
+/* logo phone mockup: transparent phone PNG on a black-to-grey card */
+.m.mock{overflow:hidden;background:linear-gradient(180deg,#000 0%,#050506 62%,#5c5f63 100%)}
+.mock img.phone-png{position:absolute;inset:7% 0;margin:auto;width:auto;height:86%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+
+/* text cards 510.5x450, padding 24 */
+.t{border-radius:var(--r-card);background:var(--surface);padding:var(--text-pad)}
+.t.tall{min-height:450px}
+
+.lbl{display:block;margin:0;font-weight:400;color:var(--ink-2);font-size:var(--fs-body);line-height:var(--lh-body)}
+.lg{font-size:var(--fs-lg);line-height:var(--lh-lg);letter-spacing:var(--ls-lg)}
+.t .lbl+.lg{margin-top:12px}
+
+/* video slots */
+.vslot{display:grid;place-items:center;text-align:center;padding:24px}
+.vslot .slotlbl{color:var(--ink-2);font-size:13px;line-height:1.5;max-width:60ch}
+.vslot .slotlbl code{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;background:var(--surface-2);font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
+.vslot video{position:absolute;inset:0}
+/* framed video: centered with even space around it and rounded corners, like a showcase shot */
+.vslot.framed video{inset:auto;left:11.5%;top:50%;width:77%;height:auto;transform:translateY(-50%);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.5)}
+@media(max-width:640px){.vslot.framed video{left:6%;width:88%;border-radius:8px}}
+.m.framed>img{position:absolute;left:11.5%;top:50%;width:77%;height:auto;transform:translateY(-50%);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.5)}
+@media(max-width:640px){.m.framed>img{left:6%;width:88%;border-radius:8px}}
+.vslot.ready .slotlbl{display:none}
+.vslot.fitv video{object-fit:contain}
+/* phone mockup around a mobile recording */
+.m.phone .ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:90%;aspect-ratio:1310/2708;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.m.phone .ph::before{content:"";position:absolute;left:3.9%;top:1.6%;width:92.1%;height:96.8%;border-radius:11% / 5.3%;background:#161518}
+.m.phone .ph video{position:absolute;left:3.9%;top:7%;width:92.1%;height:91.4%;border-radius:0 0 11% 11% / 0 0 5.6% 5.6%;object-fit:contain;object-position:top;background:#161518}
+.m.phone .ph .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+
+/* the result */
+.res{display:grid;grid-template-columns:minmax(0,1fr);gap:160px;margin-top:28px}
+.res>div:first-child{max-width:640px}
+.quote{margin:0 0 24px}
+.who{display:flex;gap:12px;align-items:center}
+.who i{width:40px;height:40px;border-radius:50%;background:var(--surface-2)}
+.who span{display:block;color:var(--ink-2)}
+.stats{display:flex;flex-direction:column;gap:40px}
+.stat b{display:block;font-size:var(--fs-stat);line-height:var(--lh-stat);font-weight:400;letter-spacing:-.01em}
+.stat p{margin-top:10px;color:var(--ink-2);max-width:80ch}
+
+/* chapter card with compact palette strip */
+.chap{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.chap .lg{margin-top:12px}
+.t.bgimg{position:relative;isolation:isolate;overflow:hidden}
+.t.bgimg::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg-img) center/cover no-repeat;opacity:.16}
+.pal{display:grid;grid-template-rows:repeat(5,1fr);border-radius:var(--r-card);overflow:hidden;aspect-ratio:510.5/681}
+.pal div{display:grid;grid-template-columns:1fr 1fr;padding:14px;font-size:13px;line-height:16px}
+.pal span:last-child{white-space:pre-line}
+/* case study header */
+.chead{padding:32px var(--text-pad) 28px;background:none}
+.chead h1{margin:0;font-size:40px;line-height:44px;font-weight:400;letter-spacing:-.01em}
+.chead .lg{margin-top:12px;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips>*{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:99px;background:var(--surface-2);font-size:13px;text-decoration:none}
+.chips a:hover{text-decoration:underline}
+/* media captions */
+.cap{position:absolute;left:12px;bottom:12px;z-index:1;margin:0;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.66);color:#fff;font-size:12px;line-height:16px;pointer-events:none;max-width:calc(100% - 24px)}
+.res-note{margin-top:16px;color:var(--ink-2)}
+/* sticky mobile CTA */
+.stick{display:none}
+
+/* phones carousel: 5 screens, centered, swipe/drag */
+.car-card{container-type:inline-size;display:flex;align-items:center;background:light-dark(#e4e4e6,#232326)}
+.track{width:100%;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;padding-inline:calc(50% - 50cqw * 424 / 1029)}
+.track::-webkit-scrollbar{display:none}
+.track:focus{outline:none}
+.car-card:has(.track:focus-visible){box-shadow:inset 0 0 0 2px var(--ink)}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track figure{margin:0;flex:none;width:calc(100cqw * 424 / 1029);scroll-snap-align:center}
+.track img{width:100%;height:auto;aspect-ratio:1696/2312;border-radius:8px;object-fit:cover;-webkit-user-drag:none;user-select:none}
+
+/* project info: 681 + 340 */
+.info{display:grid;grid-template-columns:minmax(0,681fr) minmax(0,340fr);gap:var(--gap);align-items:start}
+.info .t{padding:var(--card-pad)}
+.info .t p{margin-top:12px;max-width:66ch}
+.cred{margin:12px 0 0;font-size:var(--fs-credit);line-height:var(--lh-credit)}
+.cred dt{margin-top:10px}.cred dd{margin:0;color:var(--ink-2)}
+.cred a{color:var(--ink-2)}
+.cred dt.gap{margin-top:40px}
+.uc{text-transform:uppercase;color:var(--ink-2)}
+.dl{display:inline-block;margin-top:6px;text-decoration:underline}
+
+/* next step + form */
+.next{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;text-decoration:none}
+.next .lg{margin:12px 0 16px}
+.row-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--ink-2)}
+.nextp{text-decoration:none;font-size:14px}
+.nextp:hover{text-decoration:underline}
+
+/* closing CTA (layout unchanged; type, color and spacing refined) */
+.next .lbl{margin-bottom:10px}
+.next h2,.next .q{margin:0 0 20px;font-size:28px;line-height:1.2;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+.next .row-cta{gap:14px;font-size:14px;line-height:20px;color:var(--ink-2)}
+.next .row-cta .pill{height:40px;padding:0 18px;font-size:14px}
+.next .nextp{font-size:14px;color:var(--ink);padding-bottom:10px}
+
+/* inquiry form (layout unchanged; type, color and spacing refined) */
+#contact .lbl{margin-bottom:10px}
+#contact h2{margin:0 0 8px;font-size:28px;line-height:1.2;font-weight:400;letter-spacing:-.01em}
+#contact .intro{max-width:56ch;color:var(--ink-2);font-size:14px;line-height:20px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:28px}
+label{display:flex;flex-direction:column;gap:8px;color:var(--ink);font-size:13px;line-height:16px}
+label small{color:var(--ink-2);font-size:13px}
+label.w{grid-column:1/-1}
+input,select,textarea{height:44px;border-radius:8px;border:1px solid var(--border);background:var(--field);padding:0 14px;font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:light-dark(rgba(0,0,0,.2),rgba(255,255,255,.26))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--surface-2)}
+input[aria-invalid=true]{border-color:#d93025}
+input::placeholder,textarea::placeholder{color:light-dark(rgba(0,0,0,.35),rgba(255,255,255,.4));opacity:1}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;color:var(--ink);background:var(--field) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M1 1l4 4 4-4%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%271.4%27/%3E%3C/svg%3E") no-repeat right 14px center}
+select:has(option[value=""]:checked){color:light-dark(rgba(0,0,0,.35),rgba(255,255,255,.4))}
+textarea{height:128px;padding:12px 14px;resize:vertical;line-height:1.45}
+.form-cta{grid-column:1/-1;margin-top:8px;gap:12px;font-size:14px;color:var(--ink-2)}
+.form-cta .pill{height:44px;padding:0 22px;font-size:14px}
+.form-cta .alt{background:var(--surface-2);color:var(--ink)}
+.note{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink-2)}
+.note:empty{display:none}
+.note.err{color:#d93025}
+
+footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:var(--bg);z-index:9;display:none}
+.lb.on{display:block}
+.lb .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;z-index:2;display:grid;place-items:center}
+.lb .x svg{width:14px;height:14px}
+.lb .sl{position:absolute;inset:56px 0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .sl>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 8px}
+.lb .sl img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb .pv,.lb .nx{position:absolute;top:56px;bottom:56px;width:33%;border:0;background:none;z-index:1;cursor:w-resize}
+.lb .pv{left:0}.lb .nx{right:0;cursor:e-resize}
+.lb .ct{position:absolute;bottom:18px;inset-inline:0;text-align:center;color:var(--ink-2)}
+
+/* ===== Tablet <= 1024 ===== */
+@media(max-width:1024px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .nav{position:static;height:auto;overflow:visible;margin-top:0;padding-top:0}
+  .head{height:auto;padding:32px 0}
+  .cards{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .card{flex:0 0 320px;scroll-snap-align:start}
+  .card.soon{display:none}
+}
+/* ===== Mobile <= 640 ===== */
+@media(max-width:640px){
+  :root{--fs-body:13.5px;--lh-body:16.875px;--fs-lg:19px;--lh-lg:23px;--fs-stat:36px;--text-pad:18px}
+  .row,.res,.info,form,.next{grid-template-columns:minmax(0,1fr)}
+  .res{gap:56px}
+  .next h2,.next .q,#contact h2{font-size:22px}
+  .t.tall{min-height:0}
+  .card{flex-basis:85%}
+  .top .pill:first-child{display:none}
+  .top .pill.dark{flex:1;justify-content:center}
+  .car-card{aspect-ratio:auto;padding:20px 0}
+  .track{gap:12px;padding-inline:calc(50% - 32cqw)}
+  .track figure{width:64cqw}
+  .pal div{font-size:12px;padding:10px}
+  .chead h1{font-size:30px;line-height:34px}
+  .stick{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:8;height:48px;justify-content:center;align-items:center;border-radius:99px;background:var(--pill);color:var(--pill-ink);text-decoration:none;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:transform .3s,opacity .3s}
+  .stick.off{transform:translateY(80px);opacity:0;pointer-events:none}
+  main{padding-bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tl{position:relative;border-radius:var(--r-card);background:var(--surface);padding:16px var(--text-pad)}
+.tl-row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--border)}
+.tl-row:first-child{border-top:0}
+.tl-k{display:flex;align-items:center;gap:14px;align-self:start}
+.tl-n{position:relative;z-index:1;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--pill);color:var(--pill-ink);font-size:12px}
+.tl-y{color:var(--ink-2)}
+.tl-b h3{margin:4px 0 8px;font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:400}
+.tl-b p{margin:0;font-size:17px;line-height:1.5;max-width:56ch;color:var(--ink-2)}
+.tl-q{margin:0;border-radius:var(--r-card);background:#0e0e0f;color:#fff;padding:72px var(--text-pad);text-align:center}
+.tl-q .lbl{color:rgba(255,255,255,.55)}
+.tl-q p{margin:16px auto 0;font-size:44px;line-height:1.1;letter-spacing:-.5px;max-width:18ch}
+@media(max-width:640px){.tl-row{grid-template-columns:minmax(0,1fr);gap:8px}.tl::before{display:none}.tl-q p{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ===================== LEFT NAV ===================== -->
+<aside class="nav" aria-label="Site">
+  <div class="top">
+    <a class="pill" href="#about">About</a>
+    <a class="pill dark" href="#contact">Contact</a>
+    <button class="toggle" id="theme" aria-label="Switch light or dark theme"></button>
+    <button class="play" id="playall" aria-label="Pause or play videos"><svg viewBox="0 0 12 12" fill="currentColor" id="playicon"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+  </div>
+  <div class="head">
+    <div class="avatar"><img src="img/profile.jpg" alt="Deri Agluba"></div>
+    <h2>Deri Agluba</h2>
+    <p>Web designer and developer · Cavite, PH</p>
+  </div>
+  <nav class="cards">
+    <a class="card" href="#about"><span><b>About me</b><p>I design and build websites for health and wellness businesses: studios, gyms, classes and workshops. Based in Cavite, PH.</p></span></a>
+    <a class="card" href="#mendez-dance-company"><span class="th mdc"><img src="img/mdc-mark.svg" alt=""></span><span><b>Mendez Dance Company</b><p>One shareable site that shows sponsors where support goes and helps dancers join.</p></span></a>
+    <a class="card" href="#district-gym"><span class="th dg"><img src="img/dg-thumb.png" alt=""></span><span><b>District Gym</b><p>A gym website that puts classes and memberships up front so visitors know how to join.</p></span></a>
+    <div class="card soon"><span class="th"></span><span><b>Project name 03</b><p>Short one or two line description of the project goes here</p></span></div>
+    <div class="card soon"><span class="th"></span><span><b>Project name 04</b><p>Short one or two line description of the project goes here</p></span></div>
+  </nav>
+</aside>
+
+<main>
+
+<!-- ===================== HOME / ABOUT ===================== -->
+<section class="view" data-view="about" aria-labelledby="h-about">
+  <h1 class="sr" id="h-about">Deri Agluba, web designer</h1>
+  <div class="row">
+    <div class="t tall chap bgimg" style="--bg-img:url(img/about-desk.jpg)"><div><span class="lbl">About me</span><p class="lg">Hi, I'm Deri. I help studios, gyms, classes and workshops get found, trusted and booked online.</p></div><span class="lbl">Web designer and developer · Cavite, PH</span></div>
+    <figure class="m portrait"><img src="img/about-outdoor.jpg" alt="Deri Agluba standing under a tree on a hillside"></figure>
+  </div>
+  <div class="tl">
+    <div class="tl-row"><div class="tl-k"><span class="tl-n">01</span></div><div class="tl-b"><h3>Where it started</h3><p>At 18, I worked as a service crew and coached dance at different schools while studying BS Information Technology. Every day I talked with customers and parents, and I learned to really listen.</p></div></div>
+    <div class="tl-row"><div class="tl-k"><span class="tl-n">02</span></div><div class="tl-b"><h3>What I noticed</h3><p>Parents enrolled their kids in classes to help them make friends and prepare for the future. Some people worried about their health or felt judged for their bodies. Groups of friends just wanted something new to learn on weekends.</p></div></div>
+  </div>
+  <blockquote class="tl-q"><span class="lbl">The question that stayed with me</span><p>“Why is it so hard to find these services?”</p></blockquote>
+  <div class="tl">
+    <div class="tl-row"><div class="tl-k"><span class="tl-n">03</span></div><div class="tl-b"><h3>Why it matters to me</h3><p>Working in a company, I saw how much people invest in their body and mind so they can show up well and think clearly. Taking care of ourselves isn't a luxury. People just need to find the right place to do it.</p></div></div>
+    <div class="tl-row"><div class="tl-k"><span class="tl-n">04</span></div><div class="tl-b"><h3>How people choose today</h3><p>I studied how people pick a class or a gym. Many now ask AI for suggestions and filter by reviews. Without a Google Business Profile, clear information or a location, a business is easy to skip and harder to trust.</p></div></div>
+    <div class="tl-row"><div class="tl-k"><span class="tl-n">05</span></div><div class="tl-b"><h3>How I work</h3><p>I started taking my own clients, talked with business owners and learned marketing, UI/UX and AI. I learned development too, so I don't wait for a developer to make a site live. AI agents help me build faster, and my design colleagues review every project before hand-over.</p></div></div>
+    <div class="tl-row"><div class="tl-k"><span class="tl-n">06</span></div><div class="tl-b"><h3>Why you need both</h3><p>Social media alone isn't enough, and neither is a website without social media. Together they prove you're real. Many people won't DM you to ask, so let your website answer first.</p></div></div>
+  </div>
+  <a class="t next" href="#contact"><span><span class="lbl">Let me help you</span><span class="lg" style="display:block;margin-top:12px;max-width:34ch">You're busy running classes, not websites. I'll build yours so more people find and book the service they deserve.</span></span><span class="nextp">Let's talk →</span></a>
+</section>
+
+<!-- ===================== PROJECT 01: MENDEZ DANCE COMPANY ===================== -->
+<article class="view" data-view="mendez-dance-company" aria-labelledby="h-mdc">
+
+  <!-- VIDEO SLOT 1 · hero · landscape 1029x686 -->
+  <figure class="m vslot" style="aspect-ratio:1800/938;background:#0b0b0c" data-video="videos/mdc-hero.mp4" data-label="Hero video · MDC home hero"></figure>
+
+  <header class="t chead">
+    <h1 id="h-mdc">Mendez Dance Company</h1>
+    <div class="chips"><span>Design and development</span><span>1 week</span><a href="https://gitderi.github.io/mdc-website/" target="_blank" rel="noopener">Live site ↗</a></div>
+  </header>
+
+  <section class="row" aria-label="Challenge and solution">
+    <div class="t tall"><h2 class="lbl">The Challenge</h2><p class="lg">MDC ran everything through Facebook. To fund each competition and event, the team messaged sponsors one by one and explained, every time, what the support would pay for. Dancers who wanted to audition and people who wanted classes had no single place to find the details.</p></div>
+    <div class="t tall"><h2 class="lbl">The Solution</h2><p class="lg">One website MDC can share as a single link. Sponsors see what the crew does and exactly where support goes. Future members see how auditions work and what to expect. Anyone who wants to learn can pick a class and message MDC in one tap.</p></div>
+  </section>
+
+  <section class="t" aria-labelledby="h-res">
+    <h2 class="lbl" id="h-res">The Result</h2>
+    <div class="res">
+      <div>
+        <!-- TESTIMONIAL: when MDC sends a quote, add it here as <blockquote class="lg quote"> + <div class="who"> -->
+        <p class="lg">In the first month after launch, more sponsors and supporters came in, because they could finally see what MDC does and where support goes.</p>
+        <p class="res-note">Reported by MDC after the first month.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1 link</b><p>Replaces one chat per sponsor. Sponsors see the plan and where every peso goes.</p></div>
+        <div class="stat"><b>4 audiences</b><p>Inquiries showed dancers, non-dancers, couples and parents, so classes became more flexible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="m car-card" aria-label="MDC site on mobile"><div class="track" tabindex="0">
+    <figure><img src="img/m-support-3.jpg" alt="MDC site on mobile, Support section" data-gal></figure>
+    <figure><img src="img/m-classes.jpg" alt="MDC site on mobile, Book a class" data-gal></figure>
+    <figure><img src="img/m-top.jpg" alt="MDC site on mobile, Hero" data-gal></figure>
+    <figure><img src="img/m-performances.jpg" alt="MDC site on mobile, Performances" data-gal></figure>
+    <figure><img src="img/m-sponsor-dark.jpg" alt="MDC sponsor wall" data-gal></figure>
+  </div></section>
+
+  <div class="row">
+    <div class="pal" role="img" aria-label="MDC color palette: Stage Black, Stage Card, Volt, Paper, Smoke">
+      <div style="background:var(--stage-black);color:#fff"><span>Stage Black</span><span>#16171A
+R22 G23 B26
+C15 M12 Y0 K90</span></div>
+      <div style="background:var(--stage-card);color:#fff"><span>Stage Card</span><span>#202125
+R32 G33 B37
+C14 M11 Y0 K85</span></div>
+      <div style="background:var(--volt);color:#000"><span>Volt</span><span>#EBF212
+R235 G242 B18
+C3 M0 Y93 K5</span></div>
+      <div style="background:var(--paper);color:#000"><span>Paper</span><span>#EDEDED
+R237 G237 B237
+C0 M0 Y0 K7</span></div>
+      <div style="background:var(--smoke);color:#000"><span>Smoke</span><span>#9E9E9E
+R158 G158 B158
+C0 M0 Y0 K38</span></div>
+    </div>
+    <figure class="m portrait logo mock"><img class="phone-png" src="img/mdc-logo-phone.png" alt="Mendez Dance Company logo on a phone screen"></figure>
+  </div>
+
+  <!-- VIDEO SLOT 4 · landscape 1029x686 -->
+  <figure class="m vslot" style="aspect-ratio:1588/892;background:#0b0b0c" data-video="videos/mdc-full-site.mp4" data-restart data-rate="1.5" data-label="Video · Full site scroll on desktop" data-cap="The full site on desktop"></figure>
+
+  <div class="row">
+    <!-- VIDEO SLOT 3 · portrait 510x681 -->
+    <figure class="m portrait vslot black phone" data-video="videos/mdc-mobile-menu.mp4" data-label="Video · Mobile menu opening"></figure>
+    <div class="t chap"><div><span class="lbl">Mobile Responsive</span><p class="lg">Most of MDC's audience browses on their phones, so we designed the layout for mobile first.</p></div></div>
+  </div>
+
+  <!-- VIDEO SLOT 2 · landscape 1029x686 -->
+  <figure class="m vslot framed" style="aspect-ratio:3/2;background:#0d0c0b" data-video="videos/mdc-performances.mp4" data-label="Video · Performances switcher in action"></figure>
+
+  <figure class="m zoom"><img src="img/huddle.jpg" alt="MDC dancers in a huddle before performing" data-gal></figure>
+
+  <figure class="m black zoom"><img src="img/live-book.jpg" alt="Want MDC to perform? booking section" data-gal></figure>
+
+  <!-- Cut in the 16 Dec review to shorten the page; restore if wanted:
+  <figure class="m black zoom"><img src="img/live-about.jpg" alt="Stats band and About section of the MDC site" data-gal></figure>
+  <figure class="m black zoom"><img src="img/live-elevate.jpg" alt="Elevate concert history on the MDC site" data-gal></figure>
+  <!- VIDEO SLOT 5 · short 1029x579 ->
+  <figure class="m short vslot black fitv" data-video="videos/mdc-mobile-scroll.mp4" data-label="Video · Mobile scroll"></figure>
+  -->
+
+  <section class="info" aria-label="Project information">
+    <div class="t">
+      <h2 class="lbl">Project Information</h2>
+      <p>Mendez Dance Company (MDC) is a faith-driven dance company from Mendez, Cavite. Since 2012 it has competed, run and joined workshops, held a yearly ticketed concert called Elevate, and partnered with brands.</p>
+      <p>The brief: give MDC one place to send sponsors, future members and students. Sponsors should understand what MDC does and where their support goes. Dancers should know how to audition and join. Learners should be able to choose a class and get in touch.</p>
+      <p>Before this, Facebook was the only active channel. Updates were posts, and every sponsorship was a private chat explaining the same things again and again.</p>
+      <p>I designed and built a one-page site in one week around three actions: support the next competition, join MDC, and book a class or the crew. Each button opens a pre-filled Messenger chat or email, so nobody starts from a blank message.</p>
+      <p>The look comes from the stage: near-black backgrounds, Anton headlines, B612 Mono labels and real performance photography, with one Volt yellow saved for the Support section and the main buttons.</p>
+      <p>In the first month, people understood what MDC does, more sponsors and supporters came in, and class inquiries widened MDC’s classes to non-dancers, couples and parents. Reviews and testimonials are being added next.</p>
+    </div>
+    <div class="stack">
+      <div class="t">
+        <span class="uc">Deri Agluba</span>
+        <dl class="cred">
+          <dt>Website Design &amp; Development:</dt><dd><a href="#about">Deri Agluba</a></dd>
+          <dt>Timeline:</dt><dd><u>1 week, 2026</u></dd>
+          <dt>Typefaces:</dt><dd><u>Anton, Poppins, B612 Mono</u></dd>
+          <dt>Live site:</dt><dd><a href="https://gitderi.github.io/mdc-website/">gitderi.github.io/mdc-website</a></dd>
+          <dt class="gap lbl">Client</dt><dd style="color:var(--ink);margin-top:12px">Mendez Dance Company.</dd>
+        </dl>
+      </div>
+      <div class="t"><span class="lbl">Next project</span><a class="dl" href="#district-gym">District Gym →</a></div>
+    </div>
+  </section>
+
+</article>
+
+<!-- ===================== PROJECT 02: DISTRICT GYM ===================== -->
+<article class="view" data-view="district-gym" aria-labelledby="h-dg">
+
+  <figure class="m" style="aspect-ratio:2400/1526;background:#0F0E0C"><img src="img/dg-hero.jpg" alt="District Gym hero: The District Never Closes, with the gym floor behind it" data-gal></figure>
+
+  <header class="t chead">
+    <h1 id="h-dg">District Gym</h1>
+    <div class="chips"><span>Design and development</span><span>Landing page</span><a href="https://gitderi.github.io/district-gym-site/" target="_blank" rel="noopener">Live site ↗</a></div>
+  </header>
+
+  <section class="row" aria-label="Challenge and solution">
+    <!-- DRAFT COPY: confirm with Choco -->
+    <div class="t tall"><h2 class="lbl">The Challenge</h2><p class="lg">District Gym is a 24/7 gym and Pilates studio in Silang, Cavite with a big Facebook following. Class schedules, plans and how to start were spread across posts and messages, so new visitors had to ask before they could try it.</p></div>
+    <div class="t tall"><h2 class="lbl">The Solution</h2><p class="lg">One landing page that answers the first questions up front: when it’s open, which classes run, what membership costs and how to start. Every section ends in the same next step, a free trial booked with one call or message.</p></div>
+  </section>
+
+  <!-- RESULT hidden until there is a real quote and metric:
+  <section class="t"><span class="lbl">The Result</span>
+    <div class="res"><div><p class="lg quote">“[TESTIMONIAL] Add a quote from District Gym here.”</p><div class="who"><i></i><div>Client Name<span>Role, Business name</span></div></div></div>
+    <div class="stats"><div class="stat"><b>[RESULT]</b><p>Add a metric and one line on what changed.</p></div></div></div>
+  </section> -->
+
+  <section class="m car-card" aria-label="District Gym site on mobile"><div class="track" tabindex="0">
+    <figure><img src="img/dg-h-powerlifting.jpg" alt="District Gym site: Powerlifting King &amp; Queen event" data-gal></figure>
+    <figure><img src="img/dg-h-stats.jpg" alt="District Gym site: 24/7, Gym + Pilates, 5,000+ community, coach-led" data-gal></figure>
+    <figure><img src="img/dg-h-family.jpg" alt="District Gym site: The District Gym Family" data-gal></figure>
+    <figure><img src="img/dg-h-faq.jpg" alt="District Gym site: FAQ" data-gal></figure>
+    <figure><img src="img/dg-h-review.jpg" alt="District Gym site: member review from Facebook" data-gal></figure>
+    <figure><img src="img/dg-h-first-session.jpg" alt="District Gym site: Your first session is on us" data-gal></figure>
+  </div></section>
+
+  <div class="row">
+    <div class="pal" role="img" aria-label="District Gym color palette: Iron, Card, District Gold, Chalk, Concrete">
+      <div style="background:#0F0E0C;color:#F4F1E9"><span>Iron</span><span>#0F0E0C
+R15 G14 B12
+C0 M7 Y20 K94</span></div>
+      <div style="background:#23211D;color:#F4F1E9"><span>Card</span><span>#23211D
+R35 G33 B29
+C0 M6 Y17 K86</span></div>
+      <div style="background:#FDD201;color:#0F0E0C"><span>District Gold</span><span>#FDD201
+R253 G210 B1
+C0 M17 Y100 K1</span></div>
+      <div style="background:#F4F1E9;color:#0F0E0C"><span>Chalk</span><span>#F4F1E9
+R244 G241 B233
+C0 M1 Y5 K4</span></div>
+      <div style="background:#ABA598;color:#0F0E0C"><span>Concrete</span><span>#ABA598
+R171 G165 B152
+C0 M4 Y11 K33</span></div>
+    </div>
+    <figure class="m portrait logo mock"><img class="phone-png" src="img/dg-logo-phone.png" alt="District Gym logo on a phone screen"></figure>
+  </div>
+
+  <!-- VIDEO · full site scroll on desktop · 1600x904 -->
+  <figure class="m vslot" style="aspect-ratio:1600/904;background:#0F0E0C" data-video="videos/dg-full-site.mp4" data-restart data-label="Video · District Gym full site scroll" data-cap="The full site on desktop"></figure>
+
+  <figure class="m zoom framed" style="aspect-ratio:3/2;background:#0d0c0b"><img src="img/dg-classes.jpg" alt="GX classes carousel: 12 classes, free for members" data-gal></figure>
+
+  <div class="row">
+    <!-- VIDEO · portrait phone -->
+    <figure class="m portrait vslot black phone" data-video="videos/dg-mobile.mp4" data-label="Video · District Gym mobile scroll"></figure>
+    <div class="t chap"><div><span class="lbl">Mobile Responsive</span><p class="lg">Most members find the gym from Facebook on their phones, so the layout was built for mobile first, with “Book a free trial” pinned in the top bar.</p></div></div>
+  </div>
+
+  <figure class="m black zoom"><img src="img/dg-gym-floor.jpg" alt="District Gym training floor with hexagon ceiling lights" data-gal></figure>
+
+  <div class="row">
+    <figure class="m portrait zoom"><img src="img/dg-dumbbells.jpg" alt="Rows of District Gym branded dumbbells in front of arched mirrors" data-gal></figure>
+    <div class="t chap"><div><span class="lbl">Real Gym, Real Photos</span><p class="lg">Every photo on the site shows the real gym, down to the branded dumbbells, so visitors know exactly what they’re walking into.</p></div></div>
+  </div>
+
+
+  <figure class="m black zoom"><img src="img/dg-trial.jpg" alt="Your first session is on us: free trial call to action" data-gal></figure>
+
+  <section class="info" aria-label="Project information">
+    <div class="t">
+      <h2 class="lbl">Project Information</h2>
+      <p>District Gym is Silang’s 24/7 strength and fitness gym and the home of District Pilates. It runs 12 coach-led GX classes for members, from Hyrox and HIIT to Yoga and Mat Pilates, and has an online community of more than 5,000.</p>
+      <p>The brief: one page that turns a Facebook follower into a first visit. A visitor should know the gym is open 24 hours, see the classes and coaches, understand the plans, and know how to start.</p>
+      <p>I designed and built a one-page site around a single action, booking a free trial. The top bar, the hero, the classes, the plans and the closing section all lead to it, by phone or Messenger.</p>
+      <p>The look comes from the gym floor: near-black backgrounds, Big Shoulders Display headlines, Geist Mono labels and the gold of the District sign, with real photos of every class and coach.</p>
+      <p>The class schedule, FAQ and member reels make the page easy to keep fresh each month without a redesign.</p>
+    </div>
+    <div class="stack">
+      <div class="t">
+        <span class="uc">Deri Agluba</span>
+        <dl class="cred">
+          <dt>Website Design &amp; Development:</dt><dd><a href="#about">Deri Agluba</a></dd>
+          <dt>Timeline:</dt><dd><u>2026</u></dd>
+          <dt>Typefaces:</dt><dd><u>Big Shoulders Display, Geist, Geist Mono</u></dd>
+          <dt>Live site:</dt><dd><a href="https://gitderi.github.io/district-gym-site/">gitderi.github.io/district-gym-site</a></dd>
+          <dt class="gap lbl">Client</dt><dd style="color:var(--ink);margin-top:12px">District Gym.</dd>
+        </dl>
+      </div>
+      <div class="t"><span class="lbl">Next project</span><a class="dl" href="#mendez-dance-company">Mendez Dance Company →</a></div>
+    </div>
+  </section>
+
+</article>
+
+<!-- ===================== INQUIRY FORM (end of every page) ===================== -->
+<section class="t" id="contact" aria-labelledby="h-form" hidden>
+  <span class="lbl">Start a project</span>
+  <h2 id="h-form">Tell me about your project</h2>
+  <p class="intro">Share your budget and I'll shape the scope to fit. No fixed packages, just an honest plan for what your budget can do.</p>
+  <form id="inq" novalidate>
+    <label>Name<input name="name" placeholder="Your name" autocomplete="name" required></label>
+    <label>Business<input name="business" placeholder="Business or studio name" autocomplete="organization"></label>
+    <label>Email<input name="email" type="email" placeholder="you@business.com" autocomplete="email" required></label>
+    <label>Project type<select name="type"><option value="">Select a project type</option><option>New website</option><option>Website redesign</option><option>Landing page</option><option>Not sure yet</option></select></label>
+    <label>Budget<select name="budget"><option value="">Select a range</option><option>Under $500</option><option>$500–1,000</option><option>$1,000–2,500</option><option>$2,500–5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
+    <label>Timeline<select name="timeline"><option value="">Select a timeline</option><option>As soon as possible</option><option>Within a month</option><option>1–3 months</option><option>Flexible</option></select></label>
+    <label class="w"><span>Current website or social page <small>(optional)</small></span><input name="site" placeholder="https://"></label>
+    <label class="w">Message<textarea name="msg" placeholder="What do you need, and what should the site help you do?"></textarea></label>
+    <div class="row-cta form-cta"><button class="pill dark" type="submit">Send inquiry</button><span>or</span><a class="pill alt" href="https://calendar.app.google/m2ZNyUE3kNnyhanG9" target="_blank" rel="noopener">Book a free call</a><span>I reply within 1 business day.</span></div>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+    <p class="note" id="formnote" role="status"></p>
+  </form>
+</section>
+
+</main>
+</div>
+
+<a class="stick off" id="stick" href="https://calendar.app.google/m2ZNyUE3kNnyhanG9" target="_blank" rel="noopener">Book a free call</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery">
+  <button class="x" id="lbx" aria-label="Close gallery"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <button class="pv" id="lbp" aria-label="Previous image"></button>
+  <button class="nx" id="lbn" aria-label="Next image"></button>
+  <div class="sl" id="lbs"></div>
+  <div class="ct" id="lbc"></div>
+</div>
+
+<script>
+{
+const root=document.documentElement;
+/* theme: saved choice, else the system setting; the switch always shows the theme on screen */
+const sysDark=matchMedia('(prefers-color-scheme: dark)');let saved=null;
+try{saved=localStorage.getItem('deri-theme')}catch(e){}
+const tbtn=document.getElementById('theme');
+const setTheme=t=>{root.dataset.theme=t;tbtn.setAttribute('aria-pressed',t==='dark');tbtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')};
+setTheme(saved||(sysDark.matches?'dark':'light'));
+sysDark.addEventListener('change',e=>{if(!saved)setTheme(e.matches?'dark':'light')});
+tbtn.onclick=()=>{saved=root.dataset.theme==='dark'?'light':'dark';setTheme(saved);try{localStorage.setItem('deri-theme',saved)}catch(e){}};
+
+/* views routed on the hash */
+const views=[...document.querySelectorAll('.view')];
+const cards=[...document.querySelectorAll('.card[href]')];
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vis=new WeakSet();
+function syncVideos(){
+  document.querySelectorAll('.vslot video').forEach(v=>{
+    if(v.closest('.view.on')&&!paused&&vis.has(v.closest('.vslot')))v.play().catch(()=>{});else v.pause();
+  });
+}
+/* videos play only while on screen; data-restart ones start again from 0 each time they come into view */
+const vio=new IntersectionObserver(es=>{es.forEach(e=>{const f=e.target;
+  if(e.isIntersecting){if(!vis.has(f)&&f.dataset.restart!==undefined&&f._v)f._v.currentTime=0;vis.add(f)}else vis.delete(f)});syncVideos()},{threshold:.5});
+const show=()=>{
+  const h=location.hash.slice(1);
+  document.getElementById('contact').hidden=h!=='contact';
+  if(h==='contact'){
+    views.forEach(v=>v.classList.remove('on'));
+    cards.forEach(c=>c.removeAttribute('aria-current'));
+    scrollTo(0,0);syncVideos();return;
+  }
+  const name=views.some(v=>v.dataset.view===h)?h:'mendez-dance-company';
+  views.forEach(v=>v.classList.toggle('on',v.dataset.view===name));
+  cards.forEach(c=>c.getAttribute('href')==='#'+name?c.setAttribute('aria-current','page'):c.removeAttribute('aria-current'));
+  scrollTo(0,0);syncVideos();
+};
+
+/* VIDEO SLOTS: <figure class="vslot" data-video="videos/NAME.mp4"> plays that file once it exists */
+document.querySelectorAll('.vslot').forEach(f=>{
+  const lab=document.createElement('div');lab.className='slotlbl';
+  lab.append(f.dataset.label||'Video',document.createElement('br'));
+  const code=document.createElement('code');code.textContent=f.dataset.video;lab.append(code);
+  f.append(lab);
+  const v=document.createElement('video');
+  v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
+  v.setAttribute('muted','');v.setAttribute('playsinline','');
+  if(f.dataset.cap){const c=document.createElement('figcaption');c.className='cap';c.textContent=f.dataset.cap;f.append(c)}
+  v.addEventListener('loadeddata',()=>{if(f.dataset.rate)v.defaultPlaybackRate=v.playbackRate=+f.dataset.rate;f.classList.add('ready');if(f.classList.contains('phone')){const ph=document.createElement('div');ph.className='ph';const fr=new Image();fr.className='frame';fr.src='img/phone-frame.png';fr.alt='';ph.append(v,fr);f.prepend(ph)}else f.prepend(v);syncVideos()});
+  v.addEventListener('error',()=>{f.hidden=true});
+  f._v=v;vio.observe(f);
+  v.src=f.dataset.video;
+});
+document.getElementById('playall').onclick=()=>{
+  paused=!paused;
+  document.getElementById('playicon').innerHTML=paused?'<path d="M2.5 1v10l8-5z"/>':'<path d="M2 1h3v10H2zM7 1h3v10H7z"/>';
+  syncVideos();
+};
+
+/* gallery */
+const lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),lbc=document.getElementById('lbc');
+let items=[];
+const cur=()=>Math.round(lbs.scrollLeft/lbs.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(items.length-1,i));lbs.children[i]?.scrollIntoView({inline:'center',block:'nearest'})};
+const count=()=>{lbc.textContent=(cur()+1)+' / '+items.length};
+const openGal=(view,start)=>{
+  items=[...view.querySelectorAll('img[data-gal]')];
+  lbs.innerHTML='';
+  items.forEach(it=>{const d=document.createElement('div');const i=document.createElement('img');i.src=it.src;i.alt=it.alt;d.append(i);lbs.append(d)});
+  lb.classList.add('on');document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{go(Math.max(0,items.indexOf(start)));count()});
+};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-open-gallery]')){e.preventDefault();openGal(e.target.closest('.view'));return}
+  const img=e.target.closest('img[data-gal]')||e.target.closest('.m.zoom')?.querySelector('img[data-gal]');
+  if(img)openGal(img.closest('.view'),img);
+});
+const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+document.getElementById('lbx').onclick=closeLb;
+document.getElementById('lbp').onclick=()=>go(cur()-1);
+document.getElementById('lbn').onclick=()=>go(cur()+1);
+lbs.addEventListener('scroll',count);
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')go(cur()-1);
+  if(e.key==='ArrowRight')go(cur()+1);
+});
+
+/* sticky mobile CTA: shows after the first screen, hides while the contact section is on screen */
+{const st=document.getElementById('stick'),ct=document.getElementById('contact');let inC=false;
+const upd=()=>st.classList.toggle('off',inC||scrollY<innerHeight*.8);
+new IntersectionObserver(e=>{inC=e[0].isIntersecting;upd()}).observe(ct);addEventListener('scroll',upd,{passive:true});upd()}
+
+/* inquiry form: sends with Web3Forms; if that fails, opens the visitor's email app pre-filled */
+const INQ_KEY='a08efdb0-6d58-4288-9c85-8195ee2ae285';   /* Web3Forms access key (public by design, it only lets the form send to you) */
+const INQ_TO='derinomidesigns@gmail.com';    /* where inquiries go */
+const inq=document.getElementById('inq'),note=document.getElementById('formnote');
+const inqBtn=inq.querySelector('button[type=submit]');
+const inqFields=[['name','Name'],['business','Business'],['email','Email'],['type','Project type'],['budget','Budget'],['timeline','Timeline'],['site','Current website or social page'],['msg','Message']];
+const say=(cls,text,links)=>{note.className='note '+cls;note.textContent=text;(links||[]).forEach(([href,label],i)=>{note.append(i?' · ':' ');const a=document.createElement('a');a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener';note.append(a)})};
+const mailParts=v=>({subj:'Website inquiry from '+v.name+(v.business?' ('+v.business+')':''),body:inqFields.map(([k,l])=>l+': '+(v[k]||'-')).join('\n')});
+const mailtoFor=v=>{const m=mailParts(v);return 'mailto:'+INQ_TO+'?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)};
+const gmailFor=v=>{const m=mailParts(v);return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(INQ_TO)+'&su='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)};
+const openMail=url=>{const w=window.open(url,'_blank');if(!w){try{window.top.location.href=url}catch(_){location.href=url}}};
+inq.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(inq.elements.botcheck&&inq.elements.botcheck.checked)return;
+  const n=inq.elements.name,m=inq.elements.email;
+  const bad=[n.value.trim()?null:n,m.value&&m.checkValidity()?null:m].filter(Boolean);
+  [n,m].forEach(x=>x.setAttribute('aria-invalid',bad.includes(x)));
+  if(bad.length){say('err','Please add your name and a valid email.');bad[0].focus();return}
+  const v={};inqFields.forEach(([k])=>v[k]=(inq.elements[k].value||'').trim());
+  if(!INQ_KEY&&!INQ_TO){say('ok','Thanks! This form isn’t connected yet, so nothing was sent.');return}
+  inqBtn.disabled=true;say('','Sending…');
+  if(INQ_KEY){
+    try{
+      const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:ctl.signal,
+        body:JSON.stringify({access_key:INQ_KEY,subject:'Website inquiry from '+v.name+(v.business?' ('+v.business+')':''),from_name:'Portfolio inquiry form',replyto:v.email,
+          ...Object.fromEntries(inqFields.map(([k,l])=>[l,v[k]||'-']))})});
+      clearTimeout(t);const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.success!==false){inqBtn.disabled=false;inq.reset();say('ok','Thanks, '+v.name+'! Your inquiry is in. I reply within 1 business day.');return}
+    }catch(_){}
+  }
+  inqBtn.disabled=false;
+  if(INQ_TO){const g=gmailFor(v);openMail(g);say('ok','Gmail should open in a new tab with your inquiry filled in. Press send there to reach me.',[[g,'Open Gmail'],[mailtoFor(v),'Use another email app']])}
+  else say('err','Sorry, that didn’t send. Please try again in a moment.');
+});
+inq.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value)e.target.setAttribute('aria-invalid','false')});
+
+/* phones carousel: endless loop (3 copies, jumps back to the middle copy when idle), drag with a mouse */
+document.querySelectorAll('.car-card .track').forEach(t=>{
+  const orig=[...t.children],n=orig.length;
+  const clone=()=>orig.map((f,i)=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.dataset.of=i;const im=c.querySelector('img');im.removeAttribute('data-gal');return c});
+  t.prepend(...clone());t.append(...clone());
+  const items=[...t.children];
+  const setW=()=>items[n].offsetLeft-items[0].offsetLeft;
+  const at=i=>items[i].offsetLeft-(t.clientWidth-items[i].offsetWidth)/2;
+  const nearest=()=>{const mid=t.scrollLeft+t.clientWidth/2;let best=0,d=1e9;items.forEach((it,i)=>{const c=it.offsetLeft+it.offsetWidth/2,x=Math.abs(c-mid);if(x<d){d=x;best=i}});return best};
+  const jump=dx=>{t.style.scrollSnapType='none';t.scrollLeft+=dx;requestAnimationFrame(()=>{t.style.scrollSnapType=''})};
+  const wrap=()=>{if(down||anim)return;const i=nearest();if(i<n)jump(setW());else if(i>=2*n)jump(-setW())};
+  let anim=0,idle;const onIdle=()=>{clearTimeout(idle);idle=setTimeout(wrap,140)};
+  t.addEventListener('scroll',onIdle,{passive:true});
+  if('onscrollend' in t)t.addEventListener('scrollend',wrap);
+  const ro=new ResizeObserver(()=>{t.style.scrollSnapType='none';t.scrollLeft=at(n+Math.floor(n/2));requestAnimationFrame(()=>{t.style.scrollSnapType=''})});ro.observe(t);
+  /* eased glide instead of the browser's default smooth scroll: snap is paused while it moves */
+  const goTo=(i,ms=750)=>{
+    cancelAnimationFrame(anim);
+    const from=t.scrollLeft,to=at(i),d=to-from;if(!d)return;
+    const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    t.style.scrollSnapType='none';let st;
+    const step=ts=>{st??=ts;const p=Math.min(1,(ts-st)/ms);t.scrollLeft=from+d*ease(p);
+      if(p<1)anim=requestAnimationFrame(step);else{anim=0;wrap();requestAnimationFrame(()=>{t.style.scrollSnapType=''})}};
+    anim=requestAnimationFrame(step);
+  };
+  let down=false,x0=0,s0=0,moved=0;
+  t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=t.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;cancelAnimationFrame(anim);anim=0;const dx=e.clientX-x0;if(Math.abs(dx)>4){t.classList.add('drag');moved=1}t.scrollLeft=s0-dx});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(t.classList.contains('drag')){const i=nearest();t.classList.remove('drag');goTo(i)}});
+  t.addEventListener('click',e=>{
+    if(moved){e.stopPropagation();e.preventDefault();moved=0;return}
+    const f=e.target.closest('figure[data-of]');
+    if(f){e.stopPropagation();orig[f.dataset.of].querySelector('img').click()}
+  },true);
+  t.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;e.preventDefault();goTo(nearest()+k)});
+  /* autoplay: move one card every 3s; pause while hovered, touched, focused, off screen or tab hidden */
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let hover=false,touch=false,seen=false,rest;
+    t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+    t.addEventListener('pointerleave',()=>{hover=false});
+    t.addEventListener('touchstart',()=>{touch=true;clearTimeout(rest)},{passive:true});
+    t.addEventListener('touchend',()=>{clearTimeout(rest);rest=setTimeout(()=>{touch=false},4000)},{passive:true});
+    new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(t);
+    setInterval(()=>{if(seen&&!hover&&!touch&&!down&&document.activeElement!==t&&!document.hidden)goTo(nearest()+1)},3500);
+  }
+});
+
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
