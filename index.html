@@ -110,7 +110,7 @@ main{display:flex;flex-direction:column;gap:var(--gap)}
 
 /* video slots */
 .vslot{display:grid;place-items:center;text-align:center;padding:24px}
-.vslot .slotlbl{color:var(--ink-2);font-size:13px;line-height:1.5;max-width:60ch}
+.vslot .slotlbl{visibility:hidden;color:var(--ink-2);font-size:13px;line-height:1.5;max-width:60ch}
 .vslot .slotlbl code{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;background:var(--surface-2);font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
 .vslot video{position:absolute;inset:0}
 /* framed video: centered with even space around it and rounded corners, like a showcase shot */
@@ -249,7 +249,6 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .next h2,.next .q,#contact h2{font-size:22px}
   .t.tall{min-height:0}
   .card{flex-basis:85%}
-  .top .pill:first-child{display:none}
   .top .pill.dark{flex:1;justify-content:center}
   .car-card{aspect-ratio:auto;padding:20px 0}
   .track{gap:12px;padding-inline:calc(50% - 32cqw)}
@@ -293,10 +292,8 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
 <!-- ===================== LEFT NAV ===================== -->
 <aside class="nav" aria-label="Site">
   <div class="top">
-    <a class="pill" href="#about">About</a>
     <a class="pill dark" href="#contact">Contact</a>
     <button class="toggle" id="theme" aria-label="Switch light or dark theme"></button>
-    <button class="play" id="playall" aria-label="Pause or play videos"><svg viewBox="0 0 12 12" fill="currentColor" id="playicon"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
   </div>
   <div class="head">
     <div class="avatar"><img src="img/profile.jpg" alt="Deri Agluba"></div>
@@ -631,16 +628,14 @@ document.querySelectorAll('.vslot').forEach(f=>{
   v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
   v.setAttribute('muted','');v.setAttribute('playsinline','');
   if(f.dataset.cap){const c=document.createElement('figcaption');c.className='cap';c.textContent=f.dataset.cap;f.append(c)}
-  v.addEventListener('loadeddata',()=>{if(f.dataset.rate)v.defaultPlaybackRate=v.playbackRate=+f.dataset.rate;f.classList.add('ready');if(f.classList.contains('phone')){const ph=document.createElement('div');ph.className='ph';const fr=new Image();fr.className='frame';fr.src='img/phone-frame.png';fr.alt='';ph.append(v,fr);f.prepend(ph)}else f.prepend(v);syncVideos()});
+  /* the video goes into the page right away: iPhones only load video data once play() is called on a video in the page */
+  if(f.classList.contains('phone')){const ph=document.createElement('div');ph.className='ph';const fr=new Image();fr.className='frame';fr.src='img/phone-frame.png';fr.alt='';ph.append(v,fr);f.prepend(ph)}else f.prepend(v);
+  if(f===f.closest('.view')?.querySelector('.vslot'))v.preload='auto';
+  v.addEventListener('loadeddata',()=>{if(f.dataset.rate)v.defaultPlaybackRate=v.playbackRate=+f.dataset.rate;f.classList.add('ready');syncVideos()});
   v.addEventListener('error',()=>{f.hidden=true});
   f._v=v;vio.observe(f);
   v.src=f.dataset.video;
 });
-document.getElementById('playall').onclick=()=>{
-  paused=!paused;
-  document.getElementById('playicon').innerHTML=paused?'<path d="M2.5 1v10l8-5z"/>':'<path d="M2 1h3v10H2zM7 1h3v10H7z"/>';
-  syncVideos();
-};
 
 /* gallery */
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),lbc=document.getElementById('lbc');
