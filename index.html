@@ -8,6 +8,8 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:search" content="A web designer's portfolio site with a sticky left sidebar of project cards and a wide content column of case study media. Visitors open the Mendez Dance Company and District Gym case studies, watch scroll-through videos, view screenshots of the live site in a fullscreen gallery, and send a project inquiry. Clean white layout with soft grey cards, also called a personal website or case study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
 <style>
 /* ===== Design tokens (measured from Figma frame case-study-mdc-hifi-1440) ===== */
@@ -63,8 +65,6 @@ p{margin:0}
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E") center/16px no-repeat}
 :root[data-theme=dark] .toggle::after{left:3px;background:#3a3a3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2f2f2'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center/15px no-repeat}
 body,.t,.card,.nav{transition:background-color .3s,color .3s}
-.play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface-2);cursor:pointer;display:grid;place-items:center}
-.play svg{width:12px;height:12px}
 .head{height:210px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding-bottom:20px}
 .avatar{width:72px;height:72px;border-radius:50%;overflow:hidden;margin-bottom:14px}
 .head h2{font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:400;margin:0;letter-spacing:var(--ls-lg)}
@@ -112,15 +112,12 @@ main{display:flex;flex-direction:column;gap:var(--gap)}
 
 /* video slots */
 .vslot{display:grid;place-items:center;text-align:center;padding:24px}
-.vslot .slotlbl{visibility:hidden;color:var(--ink-2);font-size:13px;line-height:1.5;max-width:60ch}
-.vslot .slotlbl code{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;background:var(--surface-2);font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
 .vslot video{position:absolute;inset:0}
 /* framed video: centered with even space around it and rounded corners, like a showcase shot */
 .vslot.framed video{inset:auto;left:11.5%;top:50%;width:77%;height:auto;transform:translateY(-50%);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.5)}
 @media(max-width:640px){.vslot.framed video{left:6%;width:88%;border-radius:8px}}
 .m.framed>img{position:absolute;left:11.5%;top:50%;width:77%;height:auto;transform:translateY(-50%);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.5)}
 @media(max-width:640px){.m.framed>img{left:6%;width:88%;border-radius:8px}}
-.vslot.ready .slotlbl{display:none}
 .vslot.fitv video{object-fit:contain}
 /* phone mockup around a mobile recording */
 .m.phone .ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:90%;aspect-ratio:1310/2708;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
@@ -142,8 +139,6 @@ main{display:flex;flex-direction:column;gap:var(--gap)}
 /* chapter card with compact palette strip */
 .chap{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .chap .lg{margin-top:12px}
-.t.bgimg{position:relative;isolation:isolate;overflow:hidden}
-.t.bgimg::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg-img) center/cover no-repeat;opacity:.16}
 .pal{display:grid;grid-template-rows:repeat(5,1fr);border-radius:var(--r-card);overflow:hidden;aspect-ratio:510.5/681}
 .pal div{display:grid;grid-template-columns:1fr 1fr;padding:14px;font-size:13px;line-height:16px}
 .pal span:last-child{white-space:pre-line}
@@ -344,7 +339,7 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   <h1 class="sr" id="h-about">Deri Agluba, web designer</h1>
   <div class="row about-intro">
     <div class="t tall chap"><div><span class="lbl">About me</span><p class="lg">Hi, I'm Deri. I help studios, gyms, classes and workshops get found, trusted and booked online.</p></div></div>
-    <figure class="m portrait"><img src="img/about-outdoor.jpg" alt="Deri Agluba standing under a tree on a hillside"></figure>
+    <figure class="m portrait"><img src="img/about-outdoor.webp" alt="Deri Agluba standing under a tree on a hillside" loading="lazy" decoding="async"></figure>
   </div>
   <div class="tl">
     <div class="tl-row"><div class="tl-k"><span class="tl-n">01</span></div><div class="tl-b"><h3>Where it started</h3><p>At 18, I worked as a service crew and coached dance at different schools while studying BS Information Technology. Every day I talked with customers and parents, and I learned to really listen.</p></div></div>
@@ -392,11 +387,11 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   </section>
 
   <section class="m car-card" aria-label="MDC site on mobile"><div class="track" tabindex="0">
-    <figure><img src="img/m-support-3.jpg" alt="MDC site on mobile, Support section" data-gal></figure>
-    <figure><img src="img/m-classes.jpg" alt="MDC site on mobile, Book a class" data-gal></figure>
-    <figure><img src="img/m-top.jpg" alt="MDC site on mobile, Hero" data-gal></figure>
-    <figure><img src="img/m-performances.jpg" alt="MDC site on mobile, Performances" data-gal></figure>
-    <figure><img src="img/m-sponsor-dark.jpg" alt="MDC sponsor wall" data-gal></figure>
+    <figure><img src="img/m-support-3.webp" alt="MDC site on mobile, Support section" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/m-classes.webp" alt="MDC site on mobile, Book a class" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/m-top.webp" alt="MDC site on mobile, Hero" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/m-performances.webp" alt="MDC site on mobile, Performances" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/m-sponsor-dark.webp" alt="MDC sponsor wall" data-gal loading="lazy" decoding="async"></figure>
   </div></section>
 
   <div class="row">
@@ -417,7 +412,7 @@ C0 M0 Y0 K7</span></div>
 R158 G158 B158
 C0 M0 Y0 K38</span></div>
     </div>
-    <figure class="m portrait logo mock"><img class="phone-png" src="img/mdc-logo-phone.png" alt="Mendez Dance Company logo on a phone screen"></figure>
+    <figure class="m portrait logo mock"><img class="phone-png" src="img/mdc-logo-phone.webp" alt="Mendez Dance Company logo on a phone screen" loading="lazy" decoding="async"></figure>
   </div>
 
   <!-- VIDEO SLOT 4 · landscape 1029x686 -->
@@ -432,16 +427,9 @@ C0 M0 Y0 K38</span></div>
   <!-- VIDEO SLOT 2 · landscape 1029x686 -->
   <figure class="m vslot framed" style="aspect-ratio:3/2;background:#0d0c0b" data-video="videos/mdc-performances.mp4" data-label="Video · Performances switcher in action"></figure>
 
-  <figure class="m zoom"><img src="img/huddle.jpg" alt="MDC dancers in a huddle before performing" data-gal></figure>
+  <figure class="m zoom"><img src="img/huddle.webp" alt="MDC dancers in a huddle before performing" data-gal loading="lazy" decoding="async"></figure>
 
-  <figure class="m black zoom"><img src="img/live-book.jpg" alt="Want MDC to perform? booking section" data-gal></figure>
-
-  <!-- Cut in the 16 Dec review to shorten the page; restore if wanted:
-  <figure class="m black zoom"><img src="img/live-about.jpg" alt="Stats band and About section of the MDC site" data-gal></figure>
-  <figure class="m black zoom"><img src="img/live-elevate.jpg" alt="Elevate concert history on the MDC site" data-gal></figure>
-  <!- VIDEO SLOT 5 · short 1029x579 ->
-  <figure class="m short vslot black fitv" data-video="videos/mdc-mobile-scroll.mp4" data-label="Video · Mobile scroll"></figure>
-  -->
+  <figure class="m black zoom"><img src="img/live-book.webp" alt="Want MDC to perform? booking section" data-gal loading="lazy" decoding="async"></figure>
 
   <section class="info" aria-label="Project information">
     <div class="t">
@@ -476,7 +464,7 @@ C0 M0 Y0 K38</span></div>
 <!-- ===================== PROJECT 02: DISTRICT GYM ===================== -->
 <article class="view" data-view="district-gym" aria-labelledby="h-dg">
 
-  <figure class="m" style="aspect-ratio:2400/1526;background:#0F0E0C"><img src="img/dg-hero.jpg" alt="District Gym hero: The District Never Closes, with the gym floor behind it" data-gal></figure>
+  <figure class="m" style="aspect-ratio:2400/1526;background:#0F0E0C"><img src="img/dg-hero.webp" alt="District Gym hero: The District Never Closes, with the gym floor behind it" data-gal loading="lazy" decoding="async"></figure>
 
   <header class="t chead">
     <h1 id="h-dg">District Gym</h1>
@@ -496,12 +484,12 @@ C0 M0 Y0 K38</span></div>
   </section> -->
 
   <section class="m car-card" aria-label="District Gym site on mobile"><div class="track" tabindex="0">
-    <figure><img src="img/dg-h-powerlifting.jpg" alt="District Gym site: Powerlifting King &amp; Queen event" data-gal></figure>
-    <figure><img src="img/dg-h-stats.jpg" alt="District Gym site: 24/7, Gym + Pilates, 5,000+ community, coach-led" data-gal></figure>
-    <figure><img src="img/dg-h-family.jpg" alt="District Gym site: The District Gym Family" data-gal></figure>
-    <figure><img src="img/dg-h-faq.jpg" alt="District Gym site: FAQ" data-gal></figure>
-    <figure><img src="img/dg-h-review.jpg" alt="District Gym site: member review from Facebook" data-gal></figure>
-    <figure><img src="img/dg-h-first-session.jpg" alt="District Gym site: Your first session is on us" data-gal></figure>
+    <figure><img src="img/dg-h-powerlifting.webp" alt="District Gym site: Powerlifting King &amp; Queen event" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/dg-h-stats.webp" alt="District Gym site: 24/7, Gym + Pilates, 5,000+ community, coach-led" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/dg-h-family.webp" alt="District Gym site: The District Gym Family" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/dg-h-faq.webp" alt="District Gym site: FAQ" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/dg-h-review.webp" alt="District Gym site: member review from Facebook" data-gal loading="lazy" decoding="async"></figure>
+    <figure><img src="img/dg-h-first-session.webp" alt="District Gym site: Your first session is on us" data-gal loading="lazy" decoding="async"></figure>
   </div></section>
 
   <div class="row">
@@ -522,13 +510,13 @@ C0 M1 Y5 K4</span></div>
 R171 G165 B152
 C0 M4 Y11 K33</span></div>
     </div>
-    <figure class="m portrait logo mock"><img class="phone-png" src="img/dg-logo-phone.png" alt="District Gym logo on a phone screen"></figure>
+    <figure class="m portrait logo mock"><img class="phone-png" src="img/dg-logo-phone.webp" alt="District Gym logo on a phone screen" loading="lazy" decoding="async"></figure>
   </div>
 
   <!-- VIDEO · full site scroll on desktop · 1600x904 -->
   <figure class="m vslot" style="aspect-ratio:1600/904;background:#0F0E0C" data-video="videos/dg-full-site.mp4" data-restart data-label="Video · District Gym full site scroll" data-cap="The full site on desktop"></figure>
 
-  <figure class="m zoom framed" style="aspect-ratio:3/2;background:#0d0c0b"><img src="img/dg-classes.jpg" alt="GX classes carousel: 12 classes, free for members" data-gal></figure>
+  <figure class="m zoom framed" style="aspect-ratio:3/2;background:#0d0c0b"><img src="img/dg-classes.webp" alt="GX classes carousel: 12 classes, free for members" data-gal loading="lazy" decoding="async"></figure>
 
   <div class="row">
     <!-- VIDEO · portrait phone -->
@@ -536,15 +524,15 @@ C0 M4 Y11 K33</span></div>
     <div class="t chap"><div><span class="lbl">Mobile Responsive</span><p class="lg">Most members find the gym from Facebook on their phones, so the layout was built for mobile first, with “Book a free trial” pinned in the top bar.</p></div></div>
   </div>
 
-  <figure class="m black zoom"><img src="img/dg-gym-floor.jpg" alt="District Gym training floor with hexagon ceiling lights" data-gal></figure>
+  <figure class="m black zoom"><img src="img/dg-gym-floor.webp" alt="District Gym training floor with hexagon ceiling lights" data-gal loading="lazy" decoding="async"></figure>
 
   <div class="row m-hide">
-    <figure class="m portrait zoom"><img src="img/dg-dumbbells.jpg" alt="Rows of District Gym branded dumbbells in front of arched mirrors" data-gal></figure>
+    <figure class="m portrait zoom"><img src="img/dg-dumbbells.webp" alt="Rows of District Gym branded dumbbells in front of arched mirrors" data-gal loading="lazy" decoding="async"></figure>
     <div class="t chap"><div><span class="lbl">Real Gym, Real Photos</span><p class="lg">Every photo on the site shows the real gym, down to the branded dumbbells, so visitors know exactly what they’re walking into.</p></div></div>
   </div>
 
 
-  <figure class="m black zoom"><img src="img/dg-trial.jpg" alt="Your first session is on us: free trial call to action" data-gal></figure>
+  <figure class="m black zoom"><img src="img/dg-trial.webp" alt="Your first session is on us: free trial call to action" data-gal loading="lazy" decoding="async"></figure>
 
   <section class="info" aria-label="Project information">
     <div class="t">
@@ -663,23 +651,20 @@ const show=()=>{
   show.ran=true;syncVideos();
 };
 
+/* videos only start downloading when their slot comes within about a screen of view (hidden case studies download nothing) */
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._v.src){e.target._v.src=e.target.dataset.video;near.unobserve(e.target)}}),{rootMargin:'800px 0px'});
 /* VIDEO SLOTS: <figure class="vslot" data-video="videos/NAME.mp4"> plays that file once it exists */
 document.querySelectorAll('.vslot').forEach(f=>{
-  const lab=document.createElement('div');lab.className='slotlbl';
-  lab.append(f.dataset.label||'Video',document.createElement('br'));
-  const code=document.createElement('code');code.textContent=f.dataset.video;lab.append(code);
-  f.append(lab);
   const v=document.createElement('video');
   v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
   v.setAttribute('muted','');v.setAttribute('playsinline','');
   if(f.dataset.cap){const c=document.createElement('figcaption');c.className='cap';c.textContent=f.dataset.cap;f.append(c)}
   /* the video goes into the page right away: iPhones only load video data once play() is called on a video in the page */
-  if(f.classList.contains('phone')){const ph=document.createElement('div');ph.className='ph';const fr=new Image();fr.className='frame';fr.src='img/phone-frame.png';fr.alt='';ph.append(v,fr);f.prepend(ph)}else f.prepend(v);
+  if(f.classList.contains('phone')){const ph=document.createElement('div');ph.className='ph';const fr=new Image();fr.className='frame';fr.src='img/phone-frame.webp';fr.alt='';ph.append(v,fr);f.prepend(ph)}else f.prepend(v);
   if(f===f.closest('.view')?.querySelector('.vslot'))v.preload='auto';
   v.addEventListener('loadeddata',()=>{if(f.dataset.rate)v.defaultPlaybackRate=v.playbackRate=+f.dataset.rate;f.classList.add('ready');syncVideos()});
   v.addEventListener('error',()=>{f.hidden=true});
-  f._v=v;vio.observe(f);
-  v.src=f.dataset.video;
+  f._v=v;vio.observe(f);near.observe(f);
 });
 
 /* gallery */
