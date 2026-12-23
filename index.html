@@ -269,6 +269,7 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .pbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:7;gap:8px;padding:8px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--border);transform:translateY(-110%);transition:transform .25s ease}
   .pbar::-webkit-scrollbar{display:none}
   .pbar.on{transform:none}
+  .pbar .top{flex:1}
   .pbar .card{flex:0 0 auto;min-height:0;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px}
   .pbar .card:not(:has(.th)){padding-left:14px}
   .pbar .card p{display:none}
@@ -780,23 +781,23 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
   }
 });
 
-/* phones: pinned project bar, a slim copy of the project cards that slides in once the real ones scroll away */
-(()=>{const src=document.querySelector('.nav .cards');if(!src)return;
+/* phones: pinned header, a copy of the top buttons (Projects, Contact, theme) that slides in once the real ones scroll away */
+(()=>{const src=document.querySelector('.nav .top');if(!src)return;
   const bar=document.createElement('div');bar.className='pbar';bar.setAttribute('aria-hidden','true');
-  src.querySelectorAll('a.card').forEach(c=>{const k=c.cloneNode(true);k.tabIndex=-1;k.querySelectorAll('img').forEach(i=>i.alt='');bar.append(k)});
-  document.body.append(bar);
-  const links=[...bar.querySelectorAll('a.card')];
-  const sync=()=>{const h=location.hash||'#mendez-dance-company';links.forEach(l=>{const on=l.getAttribute('href')===h;on?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');if(on)bar.scrollTo({left:l.offsetLeft-8})})};
-  /* slides in once the real cards are hidden behind where the bar sits */
-  const pin=()=>bar.classList.toggle('on',src.getBoundingClientRect().bottom<bar.offsetHeight+8);
+  const k=src.cloneNode(true);k.removeAttribute('id');
+  k.querySelectorAll('[id]').forEach(e=>{e.dataset.of=e.id;e.removeAttribute('id')});
+  k.querySelectorAll('a,button').forEach(e=>e.tabIndex=-1);
+  /* the copies hand their clicks to the real buttons, so theme and Projects behave the same */
+  k.querySelectorAll('[data-of]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();document.getElementById(e.dataset.of).click()}));
+  bar.append(k);document.body.append(bar);
+  const pin=()=>bar.classList.toggle('on',src.getBoundingClientRect().bottom<0);
   addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin();
-  addEventListener('hashchange',()=>setTimeout(sync));sync();
 })();
 /* phones: "Read the full brief" opens the rest of Project Information */
 document.querySelectorAll('.more-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.previousElementSibling,o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Show less':'Read the full brief'}));
 /* Projects button: on phones it scrolls to the project cards; on wider screens (cards always in view) it opens the first project */
 document.getElementById('projbtn').addEventListener('click',e=>{const cards=document.querySelector('.nav .cards');
-  if(matchMedia('(max-width:640px)').matches&&cards){e.preventDefault();scrollTo({top:cards.getBoundingClientRect().top+scrollY-12,behavior:'smooth'})}});
+  if(matchMedia('(max-width:640px)').matches&&cards){e.preventDefault();scrollTo({top:cards.getBoundingClientRect().top+scrollY-((document.querySelector('.pbar')?.offsetHeight||0)+8),behavior:'smooth'})}});
 addEventListener('hashchange',show);
 show();
 }
