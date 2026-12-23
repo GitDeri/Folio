@@ -284,6 +284,8 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .more-btn{display:inline-flex;margin-top:16px;height:40px;align-items:center;padding:0 18px;border-radius:99px;border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
   .m-hide{display:none}
   .about-intro figure{order:-1}
+  /* phones: the contact page shows only the top buttons and the form */
+  body.on-contact .nav .head,body.on-contact .nav .cards{display:none}
   /* phone polish */
   .t.tall .lg,.chap .lg{font-size:17px;line-height:23px}
   input,select,textarea{font-size:16px}
@@ -627,6 +629,7 @@ const vio=new IntersectionObserver(es=>{es.forEach(e=>{const f=e.target;
 const show=()=>{
   const h=location.hash.slice(1);
   document.getElementById('contact').hidden=h!=='contact';
+  document.body.classList.toggle('on-contact',h==='contact');
   if(h==='contact'){
     views.forEach(v=>v.classList.remove('on'));
     cards.forEach(c=>c.removeAttribute('aria-current'));
@@ -797,7 +800,7 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
 document.querySelectorAll('.more-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.previousElementSibling,o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Show less':'Read the full brief'}));
 /* Projects button: on phones it scrolls to the project cards; on wider screens (cards always in view) it opens the first project */
 document.getElementById('projbtn').addEventListener('click',e=>{const cards=document.querySelector('.nav .cards');
-  if(matchMedia('(max-width:640px)').matches&&cards){e.preventDefault();scrollTo({top:cards.getBoundingClientRect().top+scrollY-((document.querySelector('.pbar')?.offsetHeight||0)+8),behavior:'smooth'})}});
+  if(matchMedia('(max-width:640px)').matches&&cards&&cards.offsetParent){e.preventDefault();scrollTo({top:cards.getBoundingClientRect().top+scrollY-((document.querySelector('.pbar')?.offsetHeight||0)+8),behavior:'smooth'})}});
 addEventListener('hashchange',show);
 show();
 }
