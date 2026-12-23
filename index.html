@@ -251,8 +251,8 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .next h2,.next .q,#contact h2{font-size:22px}
   .t.tall{min-height:0}
   .card{flex-basis:85%}
-  /* phones: Contact becomes a round mail icon to the right of the theme toggle */
-  .top .pill.dark{order:2;width:38px;height:38px;padding:0;justify-content:center}
+  /* phones: Projects and Contact become round icons on the left, theme toggle on the right */
+  .top .pill.dark{width:38px;height:38px;padding:0;justify-content:center}
   .top .pill.dark .txt{display:none}
   .top .pill.dark .ico{display:block}
   .car-card{aspect-ratio:auto;padding:20px 0}
@@ -309,6 +309,7 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
 <!-- ===================== LEFT NAV ===================== -->
 <aside class="nav" aria-label="Site">
   <div class="top">
+    <a class="pill dark" id="projbtn" href="#mendez-dance-company" aria-label="Projects"><span class="txt">Projects</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></a>
     <a class="pill dark" href="#contact" aria-label="Contact"><span class="txt">Contact</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
     <button class="toggle" id="theme" aria-label="Switch light or dark theme"></button>
   </div>
@@ -793,6 +794,9 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
 })();
 /* phones: "Read the full brief" opens the rest of Project Information */
 document.querySelectorAll('.more-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.previousElementSibling,o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Show less':'Read the full brief'}));
+/* Projects button: on phones it scrolls to the project cards; on wider screens (cards always in view) it opens the first project */
+document.getElementById('projbtn').addEventListener('click',e=>{const cards=document.querySelector('.nav .cards');
+  if(matchMedia('(max-width:640px)').matches&&cards){e.preventDefault();scrollTo({top:cards.getBoundingClientRect().top+scrollY-12,behavior:'smooth'})}});
 addEventListener('hashchange',show);
 show();
 }
