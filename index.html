@@ -798,9 +798,16 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
 })();
 /* phones: "Read the full brief" opens the rest of Project Information */
 document.querySelectorAll('.more-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.previousElementSibling,o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Show less':'Read the full brief'}));
-/* Projects button: on phones it scrolls to the project cards; on wider screens (cards always in view) it opens the first project */
+/* Projects button: on phones it scrolls to the project cards (from the contact page it opens the first project, then shows the cards above it);
+   on wider screens (cards always in view) it opens the first project */
 document.getElementById('projbtn').addEventListener('click',e=>{const cards=document.querySelector('.nav .cards');
-  if(matchMedia('(max-width:640px)').matches&&cards&&cards.offsetParent){e.preventDefault();scrollTo({top:cards.getBoundingClientRect().top+scrollY-((document.querySelector('.pbar')?.offsetHeight||0)+8),behavior:'smooth'})}});
+  if(!matchMedia('(max-width:640px)').matches||!cards)return;
+  e.preventDefault();
+  const toCards=()=>scrollTo({top:cards.getBoundingClientRect().top+scrollY-((document.querySelector('.pbar')?.offsetHeight||0)+8),behavior:'smooth'});
+  if(cards.offsetParent)return toCards();
+  addEventListener('hashchange',()=>setTimeout(()=>{scrollTo(0,0);toCards()},30),{once:true});
+  location.hash='#mendez-dance-company';
+});
 addEventListener('hashchange',show);
 show();
 }
