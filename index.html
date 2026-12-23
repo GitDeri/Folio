@@ -56,6 +56,7 @@ p{margin:0}
 .pill:hover{background:var(--surface-2)}
 .pill.dark{background:var(--pill);color:var(--pill-ink)}
 .pill .ico{display:none;width:18px;height:18px}
+.xbtn{display:none!important}
 .pill.sm{height:34px;padding:0 14px;font-size:13px}
 .toggle{margin-left:auto;flex:none;width:62px;height:38px;border-radius:99px;border:0;background:var(--surface-2);position:relative;cursor:pointer}
 .toggle::after{content:"";position:absolute;top:3px;left:27px;width:32px;height:32px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:left .3s,background-color .3s;
@@ -285,7 +286,12 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .m-hide{display:none}
   .about-intro figure{order:-1}
   /* phones: the contact page shows only the top buttons and the form */
-  body.on-contact .nav .head,body.on-contact .nav .cards{display:none}
+  /* phones: two screens. The list (profile + project cards) and a project or the form, with a close button back to the list */
+  .cards{flex-direction:column;overflow:visible}
+  .card{flex:none}
+  body.m-list main{display:none}
+  body.m-detail .nav .head,body.m-detail .nav .cards{display:none}
+  body.m-detail .top .xbtn{display:flex!important}
   /* phone polish */
   .t.tall .lg,.chap .lg{font-size:17px;line-height:23px}
   input,select,textarea{font-size:16px}
@@ -315,6 +321,7 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
     <a class="pill dark" id="projbtn" href="#mendez-dance-company" aria-label="Projects"><span class="txt">Projects</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></a>
     <a class="pill dark" href="#contact" aria-label="Contact"><span class="txt">Contact</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
     <button class="toggle" id="theme" aria-label="Switch light or dark theme"></button>
+    <a class="pill dark xbtn" href="#projects" aria-label="Close and see all projects"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
   </div>
   <div class="head">
     <div class="avatar"><img src="img/profile.jpg" alt="Deri Agluba"></div>
@@ -626,8 +633,18 @@ function syncVideos(){
 /* videos play only while on screen; data-restart ones start again from 0 each time they come into view */
 const vio=new IntersectionObserver(es=>{es.forEach(e=>{const f=e.target;
   if(e.isIntersecting){if(!vis.has(f)&&f.dataset.restart!==undefined&&f._v)f._v.currentTime=0;vis.add(f)}else vis.delete(f)});syncVideos()},{threshold:.5});
+const phone=matchMedia('(max-width:640px)');
 const show=()=>{
   const h=location.hash.slice(1);
+  const list=phone.matches&&(h===''||h==='projects');
+  document.body.classList.toggle('m-list',list);
+  document.body.classList.toggle('m-detail',phone.matches&&!list);
+  if(list){
+    document.getElementById('contact').hidden=true;document.body.classList.remove('on-contact');
+    views.forEach(v=>v.classList.remove('on'));
+    cards.forEach(c=>c.removeAttribute('aria-current'));
+    scrollTo(0,0);syncVideos();return;
+  }
   document.getElementById('contact').hidden=h!=='contact';
   document.body.classList.toggle('on-contact',h==='contact');
   if(h==='contact'){
@@ -798,16 +815,13 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
 })();
 /* phones: "Read the full brief" opens the rest of Project Information */
 document.querySelectorAll('.more-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.previousElementSibling,o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Show less':'Read the full brief'}));
-/* Projects button: on phones it scrolls to the project cards (from the contact page it opens the first project, then shows the cards above it);
-   on wider screens (cards always in view) it opens the first project */
-document.getElementById('projbtn').addEventListener('click',e=>{const cards=document.querySelector('.nav .cards');
-  if(!matchMedia('(max-width:640px)').matches||!cards)return;
+/* Projects button: on phones it opens the project list screen; on wider screens (cards always in view) it opens the first project */
+document.getElementById('projbtn').addEventListener('click',e=>{
+  if(!phone.matches)return;
   e.preventDefault();
-  const toCards=()=>scrollTo({top:cards.getBoundingClientRect().top+scrollY-((document.querySelector('.pbar')?.offsetHeight||0)+8),behavior:'smooth'});
-  if(cards.offsetParent)return toCards();
-  addEventListener('hashchange',()=>setTimeout(()=>{scrollTo(0,0);toCards()},30),{once:true});
-  location.hash='#mendez-dance-company';
+  if(location.hash==='#projects')scrollTo({top:0,behavior:'smooth'});else location.hash='#projects';
 });
+phone.addEventListener('change',show);
 addEventListener('hashchange',show);
 show();
 }
