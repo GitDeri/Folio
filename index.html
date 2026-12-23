@@ -261,7 +261,10 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .pal div{font-size:12px;padding:10px}
   .chead h1{font-size:30px;line-height:34px}
   .chead{padding:20px var(--text-pad) 16px}
-  .stick{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:8;height:48px;justify-content:center;align-items:center;border-radius:99px;background:var(--pill);color:var(--pill-ink);text-decoration:none;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:transform .3s,opacity .3s}
+  .stick{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:8;transition:transform .3s,opacity .3s}
+  .stick a{display:flex;height:48px;justify-content:center;align-items:center;border-radius:99px;text-decoration:none;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+  .stick .sb-inq{flex:0 0 38%;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pill),0 4px 16px rgba(0,0,0,.12)}
+  .stick .sb-book{flex:1;background:var(--pill);color:var(--pill-ink)}
   .stick.off{transform:translateY(80px);opacity:0;pointer-events:none}
   main{padding-bottom:64px}
   .pbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:7;gap:8px;padding:8px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--border);transform:translateY(-110%);transition:transform .25s ease}
@@ -584,7 +587,7 @@ C0 M4 Y11 K33</span></div>
 </main>
 </div>
 
-<a class="stick off" id="stick" href="https://calendar.app.google/m2ZNyUE3kNnyhanG9" target="_blank" rel="noopener">Book a free call</a>
+<div class="stick off" id="stick"><a class="sb-inq" href="#contact">Inquire</a><a class="sb-book" href="https://calendar.app.google/m2ZNyUE3kNnyhanG9" target="_blank" rel="noopener">Book a free call</a></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery">
   <button class="x" id="lbx" aria-label="Close gallery"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
