@@ -172,6 +172,7 @@ main{display:flex;flex-direction:column;gap:var(--gap)}
 .info{display:grid;grid-template-columns:minmax(0,681fr) minmax(0,340fr);gap:var(--gap);align-items:start}
 .info .t{padding:var(--card-pad)}
 .info .t p{margin-top:12px;max-width:66ch}
+.more-btn{display:none}
 .cred{margin:12px 0 0;font-size:var(--fs-credit);line-height:var(--lh-credit)}
 .cred dt{margin-top:10px}.cred dd{margin:0;color:var(--ink-2)}
 .cred a{color:var(--ink-2)}
@@ -266,6 +267,14 @@ footer{padding:24px 8px 40px;color:var(--ink-2);display:flex;justify-content:spa
   .pbar .card:not(:has(.th)){padding-left:14px}
   .pbar .card p{display:none}
   .pbar .card .th{width:30px;height:30px;border-radius:99px}
+  /* phone trim: palette as a row of chips, shorter logo phone, brief behind a toggle */
+  .pal{grid-template-rows:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;aspect-ratio:auto;border-radius:0;overflow:visible}
+  .pal div{display:flex;align-items:flex-end;height:72px;padding:8px;border-radius:12px;font-size:10px;line-height:12px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}
+  .pal span:last-child{display:none}
+  .m.portrait.logo.mock{aspect-ratio:auto;height:420px}
+  .info .more{display:none}
+  .info .more.open{display:block}
+  .more-btn{display:inline-flex;margin-top:16px;height:40px;align-items:center;padding:0 18px;border-radius:99px;border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
   /* phone polish */
   .t.tall .lg,.chap .lg{font-size:17px;line-height:23px}
   input,select,textarea{font-size:16px}
@@ -419,11 +428,14 @@ C0 M0 Y0 K38</span></div>
     <div class="t">
       <h2 class="lbl">Project Information</h2>
       <p>Mendez Dance Company (MDC) is a faith-driven dance company from Mendez, Cavite. Since 2012 it has competed, run and joined workshops, held a yearly ticketed concert called Elevate, and partnered with brands.</p>
+      <div class="more">
       <p>The brief: give MDC one place to send sponsors, future members and students. Sponsors should understand what MDC does and where their support goes. Dancers should know how to audition and join. Learners should be able to choose a class and get in touch.</p>
       <p>Before this, Facebook was the only active channel. Updates were posts, and every sponsorship was a private chat explaining the same things again and again.</p>
       <p>I designed and built a one-page site in one week around three actions: support the next competition, join MDC, and book a class or the crew. Each button opens a pre-filled Messenger chat or email, so nobody starts from a blank message.</p>
       <p>The look comes from the stage: near-black backgrounds, Anton headlines, B612 Mono labels and real performance photography, with one Volt yellow saved for the Support section and the main buttons.</p>
       <p>In the first month, people understood what MDC does, more sponsors and supporters came in, and class inquiries widened MDC’s classes to non-dancers, couples and parents. Reviews and testimonials are being added next.</p>
+      </div>
+      <button class="more-btn" type="button" aria-expanded="false">Read the full brief</button>
     </div>
     <div class="stack">
       <div class="t">
@@ -519,10 +531,13 @@ C0 M4 Y11 K33</span></div>
     <div class="t">
       <h2 class="lbl">Project Information</h2>
       <p>District Gym is Silang’s 24/7 strength and fitness gym and the home of District Pilates. It runs 12 coach-led GX classes for members, from Hyrox and HIIT to Yoga and Mat Pilates, and has an online community of more than 5,000.</p>
+      <div class="more">
       <p>The brief: one page that turns a Facebook follower into a first visit. A visitor should know the gym is open 24 hours, see the classes and coaches, understand the plans, and know how to start.</p>
       <p>I designed and built a one-page site around a single action, booking a free trial. The top bar, the hero, the classes, the plans and the closing section all lead to it, by phone or Messenger.</p>
       <p>The look comes from the gym floor: near-black backgrounds, Big Shoulders Display headlines, Geist Mono labels and the gold of the District sign, with real photos of every class and coach.</p>
       <p>The class schedule, FAQ and member reels make the page easy to keep fresh each month without a redesign.</p>
+      </div>
+      <button class="more-btn" type="button" aria-expanded="false">Read the full brief</button>
     </div>
     <div class="stack">
       <div class="t">
@@ -768,6 +783,8 @@ document.querySelectorAll('.car-card .track').forEach(t=>{
   addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin();
   addEventListener('hashchange',()=>setTimeout(sync));sync();
 })();
+/* phones: "Read the full brief" opens the rest of Project Information */
+document.querySelectorAll('.more-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=btn.previousElementSibling,o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Show less':'Read the full brief'}));
 addEventListener('hashchange',show);
 show();
 }
